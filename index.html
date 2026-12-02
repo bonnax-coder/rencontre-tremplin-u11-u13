@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription – Rencontre Tremplin U11-U13 | Les Archers Chevignois</title>
+  <style>
+    :root {
+      --primary: #163a70;
+      --primary-dark: #0e264a;
+      --accent: #e05a2b;
+      --accent-soft: #fff2ec;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #1b2432;
+      --muted: #5a677d;
+      --border: #d7dfec;
+      --success: #1b7a43;
+      --success-bg: #eaf7ef;
+      --warn: #9a5b00;
+      --warn-bg: #fff8e6;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(22, 58, 112, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #23559e 100%);
+      color: #fff;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+    }
+
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .info-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .info-pill strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffd1be;
+      margin-bottom: 2px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 18px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      background: #eef3fb;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .req { color: var(--accent); }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c6d1e2;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 58, 112, 0.12);
+    }
+
+    .archer-block {
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+    }
+
+    .archer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .archer-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #c5491d; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: #f0f4fa; border-color: var(--primary); }
+
+    .btn-danger-soft {
+      background: #fff1f0;
+      color: #b42318;
+      border-color: #f8c7c2;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+
+    .checkbox-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      background: #f8fafe;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-box input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--accent-soft);
+      border: 1px solid #ffd5c3;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+
+    .price-big {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+    }
+    .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #b5e3c7; }
+    .alert-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #f5dc9b; }
+    .alert-info { background: #eef4fc; color: var(--primary-dark); border: 1px solid #c5daf5; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #f8fafe;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e6ecf5;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f1f5fb;
+      color: var(--primary-dark);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .tag-prio { background: #eaf7ef; color: var(--success); }
+    .tag-wait { background: #fff8e6; color: var(--warn); }
+
+    pre.code-box {
+      background: #101827;
+      color: #e6edf7;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      max-height: 420px;
+    }
+
+    .step-list {
+      padding-left: 20px;
+      margin: 10px 0;
+    }
+    .step-list li {
+      margin-bottom: 10px;
+    }
+
+    .admin-login-box {
+      max-width: 440px;
+      margin: 12px auto 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 28px 16px 40px;
+    }
+
+    @media print {
+      header, .tabs-nav, .toolbar, .no-print, footer { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .tab-panel { display: block !important; }
+      #panel-inscription, #panel-notice { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge badge-accent">RENCONTRE TREMPLIN • ARC ACADÉMIE</span>
+            <span class="badge">LES ARCHERS CHEVIGNOIS (0221013)</span>
+            <span class="badge">TARIF : 1 € / JEUNE</span>
+          </div>
+          <h1>Inscription – Rencontre Tremplin U11-U13</h1>
+          <p class="subtitle">Événement interclubs jeunes • Priorité U11 &amp; U13 • Ouvert aux autres jeunes selon places disponibles</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <div id="syncStatusBadge" class="badge" style="padding:8px 14px; font-size:0.85rem;">
+            Synchronisation : Vérification...
+          </div>
+          <button type="button" id="logoutAdminBtn" class="btn btn-outline" style="display:none; padding:7px 12px; font-size:0.82rem;">Verrouiller Admin</button>
+        </div>
+      </div>
+
+      <div class="info-strip">
+        <div class="info-pill">
+          <strong>Date &amp; Lieu</strong>
+          Dimanche 20 décembre 2026<br/>Gymnase des Iris, Chevigny-St-Sauveur
+        </div>
+        <div class="info-pill">
+          <strong>Horaires</strong>
+          Accueil : 13h45 • Tirs : 14h15<br/>Clôture : Vendredi 18 déc. à 14h00
+        </div>
+        <div class="info-pill">
+          <strong>Participation</strong>
+          1 € par jeune archer<br/>(Goûter &amp; accueil convivial)
+        </div>
+        <div class="info-pill">
+          <strong>Format fédéral</strong>
+          Zone de réussite, Colori'flèche,<br/>Jeux en équipe &amp; Match organisateur
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs-nav" aria-label="Navigation principale">
+      <button type="button" class="tab-btn active" data-tab="inscription">1. Formulaire d'inscription</button>
+      <button type="button" class="tab-btn" data-tab="organisateur">2. Espace Organisateur &amp; Greffe</button>
+      <button type="button" class="tab-btn" data-tab="notice">3. Notice Google Sheets &amp; Free</button>
+    </nav>
+
+    <!-- PANNEAU DE CONNEXION ADMIN (POUR ONGLETS 2 ET 3) -->
+    <div id="adminLoginGate" class="admin-login-box" style="display:none;">
+      <h2 style="margin:0 0 8px; color:var(--primary);">Accès réservé – Organisateur &amp; Notice</h2>
+      <p class="card-desc" style="margin-bottom:16px;">Veuillez saisir vos identifiants administrateur pour accéder à l'espace greffe et à la notice technique.</p>
+      <div id="adminLoginError"></div>
+      <form id="adminLoginForm" autocomplete="off">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="adminIdInput">Identifiant (ID)</label>
+          <input type="text" id="adminIdInput" required placeholder="Identifiant" />
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label for="adminCodeInput">Code d'accès</label>
+          <input type="password" id="adminCodeInput" required placeholder="Code" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Déverrouiller l'accès Admin</button>
+      </form>
+    </div>
+
+    <!-- ONGLET 1 : INSCRIPTION -->
+    <section id="panel-inscription" class="tab-panel active">
+      <div id="bannerMsg"></div>
+
+      <form id="registrationForm" novalidate>
+        <div class="card">
+          <h2>Responsable légal / Accompagnant club</h2>
+          <p class="card-desc">Un seul contact principal est demandé même si vous inscrivez plusieurs jeunes archers (fratrie ou groupe d'un même club).</p>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="respNomPrenom">Nom et prénom du responsable <span class="req">*</span></label>
+              <input type="text" id="respNomPrenom" name="responsableLegal" required placeholder="Ex. : Sophie Martin" />
+            </div>
+            <div class="field">
+              <label for="respTel">Téléphone d'urgence (jour J) <span class="req">*</span></label>
+              <input type="tel" id="respTel" name="telephoneUrgence" required placeholder="Ex. : 06 12 34 56 78" />
+            </div>
+            <div class="field">
+              <label for="respEmail">Adresse e-mail de confirmation <span class="req">*</span></label>
+              <input type="email" id="respEmail" name="emailContact" required placeholder="parent@exemple.fr" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 style="margin:0;">Jeune(s) archer(s) à inscrire</h2>
+              <p class="card-desc" style="margin:4px 0 0;">Priorité aux catégories <strong>U11 et U13</strong>. Les autres catégories jeunes sont enregistrées selon les places disponibles.</p>
+            </div>
+            <button type="button" id="addArcherBtn" class="btn btn-outline">+ Ajouter un autre jeune archer</button>
+          </div>
+
+          <div id="archersContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2>Goûter, informations médicales &amp; autorisations</h2>
+          <p class="card-desc">Ces informations sont indispensables pour l'accueil sur place le dimanche 20 décembre 2026.</p>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="allergies">Allergies alimentaires ou régimes particuliers</label>
+              <input type="text" id="allergies" name="allergies" placeholder="Ex. : sans arachide, sans lactose, néant..." />
+            </div>
+            <div class="field">
+              <label for="remarqueGlobale">Remarque générale / Club ou entraîneur référent</label>
+              <input type="text" id="remarqueGlobale" name="remarque" placeholder="Ex. : Groupe accompagné par l'entraîneur..." />
+            </div>
+          </div>
+
+          <label class="checkbox-box">
+            <input type="checkbox" id="gouterCheck" name="gouter" checked />
+            <span>Participation au goûter et au moment convivial prévu après les tirs.</span>
+          </label>
+
+          <label class="checkbox-box">
+            <input type="checkbox" id="droitImageCheck" name="droitImage" required />
+            <span><strong>Droit à l'image <span class="req">*</span> :</strong> J'autorise Les Archers Chevignois et la FFTA à utiliser les photos/vidéos prises durant l'événement pour la communication et le retour d'expérience fédéral.</span>
+          </label>
+
+          <label class="checkbox-box">
+            <input type="checkbox" id="medicalCheck" name="autorisationMedicale" required />
+            <span><strong>Autorisation d'urgence <span class="req">*</span> :</strong> J'autorise les organisateurs à prendre toutes les dispositions médicales nécessaires en cas d'accident ou de malaise pendant la rencontre.</span>
+          </label>
+
+          <label class="checkbox-box">
+            <input type="checkbox" id="certifCheck" name="certifExactitude" required />
+            <span><strong>Validation de l'inscription <span class="req">*</span> :</strong> Je certifie l'exactitude des renseignements fournis et confirme la participation du/des jeune(s) archer(s).</span>
+          </label>
+
+          <div class="summary-bar">
+            <div>
+              <div style="font-weight:700; font-size:0.98rem;">Récapitulatif de participation (1 € / jeune archer)</div>
+              <div id="summaryDetail" style="font-size:0.88rem; color:var(--muted);">1 jeune archer inscrit • Règlement de 1 € à l'accueil à 13h45</div>
+            </div>
+            <div class="price-big" id="totalPriceDisplay">1,00 €</div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-end;">
+            <button type="reset" id="resetFormBtn" class="btn btn-outline">Réinitialiser</button>
+            <button type="submit" id="submitBtn" class="btn btn-accent">Valider l'inscription</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="receiptCard" class="card" style="display:none;">
+        <div class="alert alert-success" style="margin-bottom:14px;">
+          <strong>Inscription enregistrée !</strong> Conservez votre numéro de dossier ci-dessous et présentez-vous à l'accueil à <strong>13h45</strong>.
+        </div>
+        <div id="receiptContent" style="background:#f8fafe; border:1px solid var(--border); border-radius:8px; padding:16px; white-space:pre-line; font-family:monospace; font-size:0.88rem;"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <button type="button" id="downloadReceiptBtn" class="btn btn-primary">Télécharger le reçu (.txt)</button>
+          <button type="button" id="newRegistrationBtn" class="btn btn-outline">Nouvelle inscription</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : ORGANISATEUR / GREFFE -->
+    <section id="panel-organisateur" class="tab-panel">
+      <div class="card">
+        <h2>Pilotage &amp; Synchronisation Google Sheets</h2>
+        <p class="card-desc">Votre URL Google Apps Script (<code>/exec</code>) est intégrée ci-dessous pour envoyer automatiquement les inscriptions et recharger la liste complète depuis Google Sheets.</p>
+
+        <div class="grid-2" style="align-items:end;">
+          <div class="field">
+            <label for="scriptUrlInput">URL du Web App Google Apps Script (/exec)</label>
+            <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="saveScriptUrlBtn" class="btn btn-primary">Enregistrer l'URL</button>
+            <button type="button" id="refreshSheetsBtn" class="btn btn-outline">Actualiser depuis Google Sheets</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total inscrits</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Prioritaires U11-U13</div>
+          <div class="stat-value" id="statPrio">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Autres / Liste d'attente</div>
+          <div class="stat-value" id="statWait">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Recette attendue (1 €)</div>
+          <div class="stat-value" id="statExpected">0 €</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Encaissé sur place</div>
+          <div class="stat-value" id="statPaid">0 €</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" id="searchInput" placeholder="Rechercher (nom, club, licence)..." style="width:230px;" />
+            <select id="filterCat" style="width:190px;">
+              <option value="ALL">Toutes catégories</option>
+              <option value="U11">U11 (Prioritaire)</option>
+              <option value="U13">U13 (Prioritaire)</option>
+              <option value="Autre jeune">Autre jeune</option>
+            </select>
+            <select id="filterDist" style="width:160px;">
+              <option value="ALL">Toutes distances</option>
+              <option value="8 m">8 m</option>
+              <option value="10 m">10 m</option>
+              <option value="Autre">Autre distance</option>
+            </select>
+          </div>
+
+          <div class="toolbar-right no-print">
+            <button type="button" id="addManualBtn" class="btn btn-outline">+ Ajout manuel</button>
+            <button type="button" id="printSheetBtn" class="btn btn-outline">Feuille d'émargement 13h45</button>
+            <button type="button" id="exportCsvBtn" class="btn btn-primary">Export CSV</button>
+            <button type="button" id="clearLocalBtn" class="btn btn-danger-soft">Vider liste locale</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dossier</th>
+                <th>Archer</th>
+                <th>Licence</th>
+                <th>Club</th>
+                <th>Catégorie</th>
+                <th>Statut</th>
+                <th>Distance</th>
+                <th>Arc / Lat.</th>
+                <th>Contact urgence</th>
+                <th>Goûter / Allergies</th>
+                <th>1 € Payé</th>
+                <th class="no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="entriesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : NOTICE GOOGLE SHEETS & FREE -->
+    <section id="panel-notice" class="tab-panel">
+      <div class="card">
+        <h2>Notice complète : Liaison Google Sheets &amp; Déploiement sur Free (bonnax.free.fr/lac)</h2>
+        <p class="card-desc">L'URL de votre Web App Google Apps Script est déjà intégrée dans ce fichier. Il vous suffit d'avoir déployé le script <code>Code.gs</code> dans votre feuille Google Sheets puis de déposer <code>index.html</code> dans <code>/lac</code> sur votre espace Free.</p>
+
+        <ol class="step-list">
+          <li>
+            <strong>Créer la feuille Google Sheets :</strong> Rendez-vous sur <a href="https://sheets.google.com" target="_blank" rel="noopener">sheets.google.com</a>, créez une nouvelle feuille (ex. : <em>Rencontre Tremplin 20-12-2026 – Inscrits</em>), puis cliquez sur <strong>Extensions &gt; Apps Script</strong>.
+          </li>
+          <li>
+            <strong>Coller le code Google Apps Script (<code>Code.gs</code>) :</strong> Effacez le contenu par défaut dans l'éditeur Apps Script, cliquez sur le bouton ci-dessous pour copier le script complet, collez-le dans <code>Code.gs</code>, puis cliquez sur <strong>Enregistrer</strong> (icône disquette).
+          </li>
+          <li>
+            <strong>Déployer en Application Web :</strong> Cliquez en haut à droite sur <strong>Déployer &gt; Nouveau déploiement</strong>. Sélectionnez le type <strong>Application Web</strong>, réglez <em>Exécuter en tant que</em> sur <strong>Moi</strong> et <em>Qui a accès</em> sur <strong>Tout le monde</strong>. Validez et autorisez les droits sur votre compte Google.
+          </li>
+          <li>
+            <strong>Déposer sur Free :</strong> Envoyez ce fichier renommé en <code>index.html</code> dans le dossier <code>/lac</code> de votre espace FTP Free (accessible sur <code>http://bonnax.free.fr/lac/</code>).
+          </li>
+        </ol>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; margin-bottom:8px;">
+          <strong>Code Google Apps Script (<code>Code.gs</code>)</strong>
+          <button type="button" id="copyCodeBtn" class="btn btn-primary">Copier Code.gs</button>
+        </div>
+        <pre class="code-box" id="appsScriptCode"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Les Archers Chevignois (FFTA 0221013) • Rencontre Tremplin U11-U13 • Dimanche 20 décembre 2026 • Gymnase des Iris
+  </footer>
+
+  <script>
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbysUpLIMj7jiWEfreGT1GuUl_EJpTy53H6FIM2I0J4oyA-5P24jeZbt2eXHxLRSSkEGvw/exec";
+    const ADMIN_ID = "lac";
+    const ADMIN_CODE = "admin";
+    const STORAGE_KEY_ENTRIES = "tremplin_2026_entries_v1";
+    const STORAGE_KEY_URL = "tremplin_2026_script_url_v1";
+    const STORAGE_KEY_ADMIN = "tremplin_2026_admin_auth_v1";
+
+    let isAdminAuthenticated = false;
+    try {
+      isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEY_ADMIN) === "1";
+    } catch (e) {
+      isAdminAuthenticated = false;
+    }
+    let pendingAdminTab = null;
+
+    const APPS_SCRIPT_SOURCE = `const SHEET_NAME = 'Inscrits';
+
+const HEADERS = [
+  'Date_Inscription',
+  'Dossier',
+  'Nom',
+  'Prenom',
+  'Date_Naissance',
+  'Licence_FFTA',
+  'Club',
+  'Code_Structure',
+  'Categorie',
+  'Priorite',
+  'Genre',
+  'Anciennete',
+  'Participation_Anterieure',
+  'Type_Arc',
+  'Distance',
+  'Lateralite',
+  'Remarque',
+  'Responsable_Legal',
+  'Telephone_Urgence',
+  'Email_Contact',
+  'Gouter',
+  'Allergies',
+  'Droit_Image',
+  'Autorisation_Medicale',
+  'Tarif_Eur',
+  'Paye'
+];
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function doPost(e) {
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const payload = JSON.parse(raw);
+    const entries = Array.isArray(payload.entries) ? payload.entries : (payload.entry ? [payload.entry] : [payload]);
+
+    const sheet = getOrCreateSheet();
+    const rows = entries.map(item => [
+      item.dateInscription || new Date().toISOString(),
+      item.dossier || '',
+      item.nom || '',
+      item.prenom || '',
+      item.dateNaissance || '',
+      item.licence || '',
+      item.club || '',
+      item.codeStructure || '',
+      item.categorie || '',
+      item.priorite || '',
+      item.genre || '',
+      item.anciennete || '',
+      item.participationAnterieure || '',
+      item.typeArc || '',
+      item.distance || '',
+      item.lateralite || '',
+      item.remarque || '',
+      item.responsableLegal || '',
+      item.telephoneUrgence || '',
+      item.emailContact || '',
+      item.gouter ? 'Oui' : 'Non',
+      item.allergies || '',
+      item.droitImage ? 'Oui' : 'Non',
+      item.autorisationMedicale ? 'Oui' : 'Non',
+      Number(item.tarifEur ?? 1),
+      item.paye ? 'Oui' : 'Non'
+    ]);
+
+    if (rows.length > 0) {
+      const startRow = sheet.getLastRow() + 1;
+      sheet.getRange(startRow, 1, rows.length, HEADERS.length).setValues(rows);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, added: rows.length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  try {
+    const sheet = getOrCreateSheet();
+    const lastRow = sheet.getLastRow();
+    const entries = [];
+
+    if (lastRow > 1) {
+      const values = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+      values.forEach((row, idx) => {
+        if (row.every(cell => cell === '')) return;
+        entries.push({
+          id: 'gs-' + (idx + 2),
+          dateInscription: row[0] instanceof Date ? row[0].toISOString() : String(row[0] || ''),
+          dossier: String(row[1] || ''),
+          nom: String(row[2] || ''),
+          prenom: String(row[3] || ''),
+          dateNaissance: row[4] instanceof Date ? Utilities.formatDate(row[4], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(row[4] || ''),
+          licence: String(row[5] || ''),
+          club: String(row[6] || ''),
+          codeStructure: String(row[7] || ''),
+          categorie: String(row[8] || ''),
+          priorite: String(row[9] || ''),
+          genre: String(row[10] || ''),
+          anciennete: String(row[11] || ''),
+          participationAnterieure: String(row[12] || ''),
+          typeArc: String(row[13] || ''),
+          distance: String(row[14] || ''),
+          lateralite: String(row[15] || ''),
+          remarque: String(row[16] || ''),
+          responsableLegal: String(row[17] || ''),
+          telephoneUrgence: String(row[18] || ''),
+          emailContact: String(row[19] || ''),
+          gouter: String(row[20]).toLowerCase() === 'oui' || row[20] === true,
+          allergies: String(row[21] || ''),
+          droitImage: String(row[22]).toLowerCase() === 'oui' || row[22] === true,
+          autorisationMedicale: String(row[23]).toLowerCase() === 'oui' || row[23] === true,
+          tarifEur: Number(row[24] || 1),
+          paye: String(row[25]).toLowerCase() === 'oui' || row[25] === true
+        });
+      });
+    }
+
+    const result = JSON.stringify({ ok: true, entries: entries });
+    const callback = e && e.parameter && e.parameter.callback;
+    if (callback) {
+      return ContentService
+        .createTextOutput(callback + '(' + result + ');')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+
+    return ContentService
+      .createTextOutput(result)
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    const errJson = JSON.stringify({ ok: false, error: err.message });
+    const callback = e && e.parameter && e.parameter.callback;
+    if (callback) {
+      return ContentService
+        .createTextOutput(callback + '(' + errJson + ');')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService
+      .createTextOutput(errJson)
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    document.getElementById("appsScriptCode").textContent = APPS_SCRIPT_SOURCE;
+
+    function getScriptUrl() {
+      try {
+        const stored = (localStorage.getItem(STORAGE_KEY_URL) || "").trim();
+        return stored || (DEFAULT_SCRIPT_URL || "").trim();
+      } catch (e) {
+        return (DEFAULT_SCRIPT_URL || "").trim();
+      }
+    }
+
+    function setScriptUrl(url) {
+      try {
+        localStorage.setItem(STORAGE_KEY_URL, (url || "").trim());
+      } catch (e) {}
+      updateSyncBadge();
+    }
+
+    function updateSyncBadge(customText, customColor) {
+      const badge = document.getElementById("syncStatusBadge");
+      const url = getScriptUrl();
+      if (customText) {
+        badge.textContent = customText;
+        badge.style.background = customColor || "rgba(255,255,255,0.2)";
+        return;
+      }
+      if (url) {
+        badge.textContent = "Google Sheets : Connecté";
+        badge.style.background = "rgba(27, 122, 67, 0.75)";
+      } else {
+        badge.textContent = "Mode local (URL Sheets à saisir)";
+        badge.style.background = "rgba(224, 90, 43, 0.75)";
+      }
+    }
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_ENTRIES);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveEntries(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(list));
+      } catch (e) {}
+      renderOrganisateur();
+    }
+
+    function computePriority(categorie) {
+      return (categorie === "U11" || categorie === "U13") ? "Prioritaire" : "Selon places / Attente";
+    }
+
+    function generateDossier() {
+      const num = Math.floor(100 + Math.random() * 900);
+      return "TR-2026-" + num;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Gestion des onglets et authentification Admin (onglets 2 et 3)
+    const adminGate = document.getElementById("adminLoginGate");
+    const logoutAdminBtn = document.getElementById("logoutAdminBtn");
+
+    function updateAdminUiState() {
+      logoutAdminBtn.style.display = isAdminAuthenticated ? "inline-flex" : "none";
+    }
+
+    function activateTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+
+      const isProtectedTab = (tabName === "organisateur" || tabName === "notice");
+      if (isProtectedTab && !isAdminAuthenticated) {
+        pendingAdminTab = tabName;
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        adminGate.style.display = "block";
+        document.getElementById("adminLoginError").innerHTML = "";
+        adminGate.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      adminGate.style.display = "none";
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      const targetPanel = document.getElementById("panel-" + tabName);
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        activateTab(btn.dataset.tab);
+      });
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idVal = document.getElementById("adminIdInput").value.trim().toLowerCase();
+      const codeVal = document.getElementById("adminCodeInput").value.trim();
+      const errBox = document.getElementById("adminLoginError");
+
+      if (idVal === ADMIN_ID && codeVal === ADMIN_CODE) {
+        isAdminAuthenticated = true;
+        try {
+          sessionStorage.setItem(STORAGE_KEY_ADMIN, "1");
+        } catch (err) {}
+        updateAdminUiState();
+        document.getElementById("adminLoginForm").reset();
+        errBox.innerHTML = "";
+        const target = pendingAdminTab || "organisateur";
+        pendingAdminTab = null;
+        activateTab(target);
+      } else {
+        errBox.innerHTML = `<div class="alert alert-warn">Identifiant ou code d'accès incorrect.</div>`;
+      }
+    });
+
+    logoutAdminBtn.addEventListener("click", () => {
+      isAdminAuthenticated = false;
+      try {
+        sessionStorage.removeItem(STORAGE_KEY_ADMIN);
+      } catch (err) {}
+      updateAdminUiState();
+      activateTab("inscription");
+    });
+
+    updateAdminUiState();
+
+    // Blocs jeunes archers
+    let archerCounter = 0;
+    const archersContainer = document.getElementById("archersContainer");
+
+    function createArcherBlock(indexNumber, isFirst = false) {
+      archerCounter += 1;
+      const uid = archerCounter;
+      const div = document.createElement("div");
+      div.className = "archer-block";
+      div.dataset.uid = uid;
+      div.innerHTML = `
+        <div class="archer-header">
+          <span class="archer-title">Jeune archer #${indexNumber}</span>
+          ${!isFirst ? `<button type="button" class="btn btn-danger-soft remove-archer-btn">Supprimer</button>` : ""}
+        </div>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label>Nom <span class="req">*</span></label>
+            <input type="text" class="a-nom" required placeholder="Nom de famille" />
+          </div>
+          <div class="field">
+            <label>Prénom <span class="req">*</span></label>
+            <input type="text" class="a-prenom" required placeholder="Prénom" />
+          </div>
+          <div class="field">
+            <label>Date de naissance <span class="req">*</span></label>
+            <input type="date" class="a-naissance" required />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label>Numéro de licence FFTA <span class="req">*</span></label>
+            <input type="text" class="a-licence" required placeholder="Ex. : 123456A" />
+          </div>
+          <div class="field">
+            <label>Club d'appartenance <span class="req">*</span></label>
+            <input type="text" class="a-club" required placeholder="Ex. : Les Archers Chevignois" />
+          </div>
+          <div class="field">
+            <label>Code structure (optionnel)</label>
+            <input type="text" class="a-structure" placeholder="Ex. : 0221013" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="field">
+            <label>Catégorie <span class="req">*</span></label>
+            <select class="a-categorie" required>
+              <option value="U11">U11 (Prioritaire)</option>
+              <option value="U13">U13 (Prioritaire)</option>
+              <option value="Autre jeune">Autre catégorie jeune (selon places)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Genre <span class="req">*</span></label>
+            <select class="a-genre" required>
+              <option value="Féminin">Féminin</option>
+              <option value="Masculin">Masculin</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ancienneté de licence <span class="req">*</span></label>
+            <select class="a-anciennete" required>
+              <option value="1re année">1re année de licence</option>
+              <option value="2e année">2e année de licence</option>
+              <option value="Plus de 2 ans">Plus de 2 ans</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label>Distance validée (80 cm salle) <span class="req">*</span></label>
+            <select class="a-distance" required>
+              <option value="8 m">8 m</option>
+              <option value="10 m">10 m</option>
+              <option value="Autre">Autre distance adaptée</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Type d'arc <span class="req">*</span></label>
+            <select class="a-arc" required>
+              <option value="Arc classique">Arc classique</option>
+              <option value="Arc d'initiation / club">Arc d'initiation / club</option>
+              <option value="Arc à poulies">Arc à poulies</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Latéralité <span class="req">*</span></label>
+            <select class="a-lateralite" required>
+              <option value="Droitier">Droitier</option>
+              <option value="Gaucher">Gaucher</option>
+            </select>
+          </div>
+        </div>
+      `;
+
+      const removeBtn = div.querySelector(".remove-archer-btn");
+      if (removeBtn) {
+        removeBtn.addEventListener("click", () => {
+          div.remove();
+          renumberArchers();
+          updatePriceSummary();
+        });
+      }
+
+      return div;
+    }
+
+    function renumberArchers() {
+      const blocks = archersContainer.querySelectorAll(".archer-block");
+      blocks.forEach((b, i) => {
+        b.querySelector(".archer-title").textContent = `Jeune archer #${i + 1}`;
+      });
+    }
+
+    function updatePriceSummary() {
+      const count = archersContainer.querySelectorAll(".archer-block").length;
+      const total = count * 1;
+      document.getElementById("totalPriceDisplay").textContent = `${total.toFixed(2).replace(".", ",")} €`;
+      document.getElementById("summaryDetail").textContent =
+        `${count} jeune${count > 1 ? "s" : ""} archer${count > 1 ? "s" : ""} inscrit${count > 1 ? "s" : ""} • Règlement de ${total} € à l'accueil à 13h45`;
+    }
+
+    document.getElementById("addArcherBtn").addEventListener("click", () => {
+      const currentCount = archersContainer.querySelectorAll(".archer-block").length;
+      archersContainer.appendChild(createArcherBlock(currentCount + 1, false));
+      updatePriceSummary();
+    });
+
+    function initForm() {
+      archersContainer.innerHTML = "";
+      archersContainer.appendChild(createArcherBlock(1, true));
+      updatePriceSummary();
+    }
+
+    initForm();
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      setTimeout(initForm, 10);
+      document.getElementById("bannerMsg").innerHTML = "";
+    });
+
+    async function postEntriesToGoogleSheets(scriptUrl, newEntries) {
+      const response = await fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ entries: newEntries })
+      });
+      return response;
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const banner = document.getElementById("bannerMsg");
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        banner.innerHTML = `<div class="alert alert-warn">Veuillez renseigner tous les champs obligatoires marqués d'un astérisque (<strong>*</strong>).</div>`;
+        return;
+      }
+
+      const responsableLegal = document.getElementById("respNomPrenom").value.trim();
+      const telephoneUrgence = document.getElementById("respTel").value.trim();
+      const emailContact = document.getElementById("respEmail").value.trim();
+      const allergies = document.getElementById("allergies").value.trim();
+      const remarque = document.getElementById("remarqueGlobale").value.trim();
+      const gouter = document.getElementById("gouterCheck").checked;
+      const droitImage = document.getElementById("droitImageCheck").checked;
+      const autorisationMedicale = document.getElementById("medicalCheck").checked;
+
+      const dossier = generateDossier();
+      const nowIso = new Date().toISOString();
+      const blocks = Array.from(archersContainer.querySelectorAll(".archer-block"));
+
+      const newEntries = blocks.map((b, idx) => {
+        const categorie = b.querySelector(".a-categorie").value;
+        return {
+          id: "local-" + Date.now() + "-" + idx,
+          dateInscription: nowIso,
+          dossier: dossier,
+          nom: b.querySelector(".a-nom").value.trim().toUpperCase(),
+          prenom: b.querySelector(".a-prenom").value.trim(),
+          dateNaissance: b.querySelector(".a-naissance").value,
+          licence: b.querySelector(".a-licence").value.trim().toUpperCase(),
+          club: b.querySelector(".a-club").value.trim(),
+          codeStructure: b.querySelector(".a-structure").value.trim(),
+          categorie: categorie,
+          priorite: computePriority(categorie),
+          genre: b.querySelector(".a-genre").value,
+          anciennete: b.querySelector(".a-anciennete").value,
+          participationAnterieure: "Rencontre Tremplin",
+          typeArc: b.querySelector(".a-arc").value,
+          distance: b.querySelector(".a-distance").value,
+          lateralite: b.querySelector(".a-lateralite").value,
+          remarque: remarque,
+          responsableLegal: responsableLegal,
+          telephoneUrgence: telephoneUrgence,
+          emailContact: emailContact,
+          gouter: gouter,
+          allergies: allergies,
+          droitImage: droitImage,
+          autorisationMedicale: autorisationMedicale,
+          tarifEur: 1,
+          paye: false
+        };
+      });
+
+      const current = loadEntries();
+      saveEntries(current.concat(newEntries));
+
+      const scriptUrl = getScriptUrl();
+      let sheetsNote = "Sauvegarde locale effectuée.";
+      if (scriptUrl) {
+        try {
+          await postEntriesToGoogleSheets(scriptUrl, newEntries);
+          sheetsNote = "Transmission envoyée vers Google Sheets.";
+          updateSyncBadge("Synchronisé avec Google Sheets", "rgba(27, 122, 67, 0.85)");
+        } catch (err) {
+          sheetsNote = "Enregistré localement (vérifier la connexion ou le déploiement Google Apps Script).";
+        }
+      }
+
+      const totalEur = newEntries.length * 1;
+      const receiptText = [
+        "LES ARCHERS CHEVIGNOIS (FFTA 0221013)",
+        "RENCONTRE TREMPLIN U11-U13 – DIMANCHE 20 DÉCEMBRE 2026",
+        "Gymnase des Iris – Chevigny-Saint-Sauveur",
+        "------------------------------------------------------------",
+        "Numéro de dossier : " + dossier,
+        "Responsable légal : " + responsableLegal + " (" + telephoneUrgence + ")",
+        "E-mail : " + emailContact,
+        "------------------------------------------------------------",
+        "Jeunes archers inscrits :",
+        ...newEntries.map((item, i) => `  ${i + 1}. ${item.prenom} ${item.nom} – ${item.categorie} (${item.priorite}) – Club : ${item.club} – Licence : ${item.licence} – Distance : ${item.distance}`),
+        "------------------------------------------------------------",
+        "Participation attendue : " + totalEur + " € (1 € / jeune à régler à l'accueil à 13h45)",
+        "Accueil : 13h45 • Début des tirs : 14h15",
+        "Statut : " + sheetsNote
+      ].join("\n");
+
+      document.getElementById("receiptContent").textContent = receiptText;
+      document.getElementById("receiptCard").style.display = "block";
+      document.getElementById("registrationForm").style.display = "none";
+      banner.innerHTML = `<div class="alert alert-success">${sheetsNote}</div>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("downloadReceiptBtn").addEventListener("click", () => {
+      const txt = document.getElementById("receiptContent").textContent;
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "recu-rencontre-tremplin-2026.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("newRegistrationBtn").addEventListener("click", () => {
+      document.getElementById("receiptCard").style.display = "none";
+      document.getElementById("registrationForm").style.display = "block";
+      document.getElementById("registrationForm").reset();
+      initForm();
+    });
+
+    // Espace Organisateur
+    const scriptUrlInput = document.getElementById("scriptUrlInput");
+    scriptUrlInput.value = getScriptUrl();
+    updateSyncBadge();
+
+    document.getElementById("saveScriptUrlBtn").addEventListener("click", () => {
+      setScriptUrl(scriptUrlInput.value);
+      alert("URL Google Apps Script enregistrée.");
+    });
+
+    function fetchFromGoogleSheetsJsonp(scriptUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = "tremplinCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const script = document.createElement("script");
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error("Délai dépassé lors de la lecture Google Sheets."));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          if (data && data.ok && Array.isArray(data.entries)) {
+            resolve(data.entries);
+          } else {
+            reject(new Error((data && data.error) || "Réponse invalide de Google Sheets."));
+          }
+        };
+
+        const sep = scriptUrl.includes("?") ? "&" : "?";
+        script.src = `${scriptUrl}${sep}callback=${cbName}&t=${Date.now()}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Impossible de charger le script Google Sheets."));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
+    document.getElementById("refreshSheetsBtn").addEventListener("click", async () => {
+      const url = getScriptUrl();
+      if (!url) {
+        alert("Veuillez d'abord saisir l'URL du déploiement Google Apps Script (/exec).");
+        return;
+      }
+      updateSyncBadge("Synchronisation en cours...", "rgba(22, 58, 112, 0.85)");
+      try {
+        const remoteEntries = await fetchFromGoogleSheetsJsonp(url);
+        saveEntries(remoteEntries);
+        updateSyncBadge(`Synchronisé (${remoteEntries.length} inscrits)`, "rgba(27, 122, 67, 0.85)");
+      } catch (err) {
+        updateSyncBadge("Erreur synchro Sheets", "rgba(180, 35, 24, 0.85)");
+        alert("Erreur lors de l'actualisation depuis Google Sheets : " + err.message);
+      }
+    });
+
+    document.getElementById("addManualBtn").addEventListener("click", () => {
+      const nom = prompt("Nom de l'archer :");
+      if (!nom) return;
+      const prenom = prompt("Prénom de l'archer :") || "";
+      const licence = prompt("Numéro de licence FFTA :") || "";
+      const club = prompt("Club d'appartenance :") || "Les Archers Chevignois";
+      const categorieInput = (prompt("Catégorie (U11, U13 ou Autre jeune) :", "U11") || "U11").trim();
+      const categorie = ["U11", "U13"].includes(categorieInput) ? categorieInput : "Autre jeune";
+      const distance = (prompt("Distance (8 m, 10 m ou Autre) :", "8 m") || "8 m").trim();
+      const tel = prompt("Téléphone d'urgence :") || "";
+
+      const entry = {
+        id: "manual-" + Date.now(),
+        dateInscription: new Date().toISOString(),
+        dossier: generateDossier(),
+        nom: nom.trim().toUpperCase(),
+        prenom: prenom.trim(),
+        dateNaissance: "",
+        licence: licence.trim().toUpperCase(),
+        club: club.trim(),
+        codeStructure: "",
+        categorie: categorie,
+        priorite: computePriority(categorie),
+        genre: "",
+        anciennete: "",
+        participationAnterieure: "Rencontre Tremplin",
+        typeArc: "Arc classique",
+        distance: distance,
+        lateralite: "",
+        remarque: "Ajout manuel greffe",
+        responsableLegal: "",
+        telephoneUrgence: tel.trim(),
+        emailContact: "",
+        gouter: true,
+        allergies: "",
+        droitImage: true,
+        autorisationMedicale: true,
+        tarifEur: 1,
+        paye: false
+      };
+
+      const list = loadEntries();
+      list.push(entry);
+      saveEntries(list);
+    });
+
+    function getFilteredEntries() {
+      const list = loadEntries();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCat").value;
+      const dist = document.getElementById("filterDist").value;
+
+      return list.filter(item => {
+        if (cat !== "ALL" && item.categorie !== cat) return false;
+        if (dist !== "ALL" && item.distance !== dist) return false;
+        if (q) {
+          const hay = `${item.dossier} ${item.nom} ${item.prenom} ${item.licence} ${item.club}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderOrganisateur() {
+      const all = loadEntries();
+      const total = all.length;
+      const prioCount = all.filter(i => i.categorie === "U11" || i.categorie === "U13").length;
+      const waitCount = total - prioCount;
+      const expectedEur = total * 1;
+      const paidEur = all.filter(i => i.paye).length * 1;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statPrio").textContent = prioCount;
+      document.getElementById("statWait").textContent = waitCount;
+      document.getElementById("statExpected").textContent = `${expectedEur} €`;
+      document.getElementById("statPaid").textContent = `${paidEur} €`;
+
+      const filtered = getFilteredEntries();
+      const tbody = document.getElementById("entriesTableBody");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:24px; color:#5a677d;">Aucune inscription enregistrée pour le moment.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isPrio = item.categorie === "U11" || item.categorie === "U13";
+        const tagHtml = isPrio
+          ? `<span class="tag tag-prio">Prioritaire</span>`
+          : `<span class="tag tag-wait">Selon places</span>`;
+        const gouterInfo = (item.gouter ? "Goûter Oui" : "Goûter Non") + (item.allergies ? ` • ${item.allergies}` : "");
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.dossier)}</strong></td>
+            <td><strong>${escapeHtml(item.nom)}</strong> ${escapeHtml(item.prenom)}</td>
+            <td>${escapeHtml(item.licence)}</td>
+            <td>${escapeHtml(item.club)}</td>
+            <td>${escapeHtml(item.categorie)}</td>
+            <td>${tagHtml}</td>
+            <td><strong>${escapeHtml(item.distance)}</strong></td>
+            <td>${escapeHtml(item.typeArc)} ${item.lateralite ? `(${escapeHtml(item.lateralite)})` : ""}</td>
+            <td>${escapeHtml(item.telephoneUrgence)}</td>
+            <td>${escapeHtml(gouterInfo)}</td>
+            <td style="text-align:center;">
+              <input type="checkbox" class="pay-checkbox" data-id="${escapeHtml(item.id)}" ${item.paye ? "checked" : ""} />
+            </td>
+            <td class="no-print">
+              <button type="button" class="btn btn-danger-soft del-entry-btn" data-id="${escapeHtml(item.id)}">Suppr.</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".pay-checkbox").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const list = loadEntries().map(x => x.id === cb.dataset.id ? { ...x, paye: cb.checked } : x);
+          saveEntries(list);
+        });
+      });
+
+      tbody.querySelectorAll(".del-entry-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const list = loadEntries().filter(x => x.id !== btn.dataset.id);
+          saveEntries(list);
+        });
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderOrganisateur);
+    document.getElementById("filterCat").addEventListener("change", renderOrganisateur);
+    document.getElementById("filterDist").addEventListener("change", renderOrganisateur);
+
+    document.getElementById("printSheetBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const list = loadEntries();
+      const headers = [
+        "Dossier", "Nom", "Prenom", "Date_Naissance", "Licence_FFTA", "Club",
+        "Categorie", "Priorite", "Genre", "Anciennete", "Type_Arc", "Distance",
+        "Lateralite", "Responsable_Legal", "Telephone_Urgence", "Email_Contact",
+        "Gouter", "Allergies", "Tarif_Eur", "Paye"
+      ];
+      const csvLines = [headers.join(";")];
+      list.forEach(item => {
+        const row = [
+          item.dossier, item.nom, item.prenom, item.dateNaissance, item.licence, item.club,
+          item.categorie, item.priorite, item.genre, item.anciennete, item.typeArc, item.distance,
+          item.lateralite, item.responsableLegal, item.telephoneUrgence, item.emailContact,
+          item.gouter ? "Oui" : "Non", item.allergies, item.tarifEur ?? 1, item.paye ? "Oui" : "Non"
+        ].map(val => `"${String(val ?? "").replace(/"/g, '""')}"`);
+        csvLines.push(row.join(";"));
+      });
+
+      const blob = new Blob(["﻿" + csvLines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "inscrits-rencontre-tremplin-20-12-2026.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("clearLocalBtn").addEventListener("click", () => {
+      if (confirm("Effacer toutes les inscriptions stockées localement dans ce navigateur ?")) {
+        saveEntries([]);
+      }
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(APPS_SCRIPT_SOURCE);
+        alert("Le code Code.gs a été copié dans le presse-papiers.");
+      } catch (e) {
+        const range = document.createRange();
+        range.selectNode(document.getElementById("appsScriptCode"));
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        alert("Sélectionnez le code affiché et appuyez sur Ctrl+C / Cmd+C.");
+      }
+    });
+
+    renderOrganisateur();
+  </script>
+</body>
+</html>
